@@ -1,0 +1,121 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MM0 Video Agent - Dashboard</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--ink:#16181d;--mut:#6b7280;--line:#e5e7eb;--acc:#fe2c55;--ok:#16a34a;--bad:#dc2626}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:#111;color:#fff;padding:14px 24px;display:flex;align-items:center;gap:12px}
+header b{font-size:18px}header nav{margin-left:auto;display:flex;gap:16px}header a{color:#ddd;text-decoration:none;font-size:14px}
+main{max-width:980px;margin:24px auto;padding:0 16px;display:grid;gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px}
+h2{margin:0 0 4px;font-size:18px}.sub{color:var(--mut);font-size:14px;margin:0 0 16px}
+.pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;padding:4px 10px;border-radius:999px;background:#eee}
+.pill.ok{background:#dcfce7;color:var(--ok)}.pill.bad{background:#fee2e2;color:var(--bad)}
+button{font:inherit;border:0;border-radius:8px;padding:10px 16px;cursor:pointer}
+.primary{background:var(--acc);color:#fff;font-weight:600}.primary:disabled{opacity:.5;cursor:not-allowed}
+.ghost{background:#f1f2f4}
+.tt{background:#000;color:#fff;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+input,select{font:inherit;padding:9px 12px;border:1px solid var(--line);border-radius:8px}
+.acc{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--line);border-radius:10px}
+.acc img{width:40px;height:40px;border-radius:50%;background:#ddd;object-fit:cover}
+.acc .n{font-weight:600}.acc .l{color:var(--mut);font-size:13px}.acc button{margin-left:auto}
+.list{display:grid;gap:10px;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin-bottom:16px}
+.vid{border:2px solid var(--line);border-radius:10px;padding:8px;cursor:pointer}
+.vid.sel{border-color:var(--acc)}.vid video{width:100%;aspect-ratio:9/16;background:#000;border-radius:6px;object-fit:cover}
+.vid .f{font-size:13px;margin-top:6px;word-break:break-all}.vid .s{font-size:12px;color:var(--mut)}
+#log{font-size:14px;background:#f8fafc;border:1px solid var(--line);border-radius:8px;padding:12px;min-height:48px;white-space:pre-wrap}
+.note{font-size:13px;color:var(--mut);margin-top:10px}
+</style></head><body>
+<header><b>MM0 Video Agent</b><span id="srv" class="pill">Checking local agent…</span>
+<nav><a href="index.html">Home</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav></header>
+<main>
+<section class="card">
+  <h2>1. TikTok accounts</h2>
+  <p class="sub">Connect the TikTok account you want to send videos to. You log in on TikTok's own page and choose what to allow.</p>
+  <div id="accounts" class="list"></div>
+  <div class="row">
+    <input id="label" placeholder="Label, e.g. triet_ly" value="">
+    <button class="tt" id="connect">&#9835; Connect TikTok account</button>
+  </div>
+</section>
+<section class="card">
+  <h2>2. Choose a finished video</h2>
+  <p class="sub">Videos produced by the agent appear here. Click one to select it.</p>
+  <div id="videos" class="grid"></div>
+  <button class="ghost" id="reload">Refresh list</button>
+</section>
+<section class="card">
+  <h2>3. Send to TikTok</h2>
+  <p class="sub">The video is uploaded to your TikTok inbox as a draft. Nothing is posted publicly until you finish and post it yourself in the TikTok app.</p>
+  <div class="row" style="margin-bottom:12px">
+    <label>Account&nbsp;<select id="acctSel"></select></label>
+    <button class="primary" id="send" disabled>Upload to TikTok as draft</button>
+  </div>
+  <div id="log">Select an account and a video.</div>
+  <p class="note">After upload: open the TikTok app &rarr; Inbox / notifications &rarr; tap the new video &rarr; edit caption, choose who can view &rarr; Post.</p>
+</section>
+</main>
+<script>
+const API='http://localhost:5000';
+let selected=null, accounts=[];
+const $=id=>document.getElementById(id);
+const log=t=>{$('log').textContent=t};
+async function call(path,body){
+  const r=await fetch(API+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)}:{});
+  const j=await r.json(); if(!j.ok) throw new Error(j.error||'Error'); return j;
+}
+async function health(){
+  try{await call('/api/health');$('srv').className='pill ok';$('srv').textContent='● Local agent connected';return true}
+  catch(e){$('srv').className='pill bad';$('srv').textContent='● Local agent not running';return false}
+}
+function esc(s){return String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+async function loadAccounts(){
+  const j=await call('/api/tiktok/accounts'); accounts=j.accounts;
+  $('accounts').innerHTML=accounts.length?accounts.map(a=>`<div class="acc"><img src="${esc(a.avatar_url)}" alt="">
+    <div><div class="n">${esc(a.display_name||'(unknown)')}</div><div class="l">Label: ${esc(a.name)} · Connected</div></div>
+    <button class="ghost" data-n="${esc(a.name)}">Disconnect</button></div>`).join(''):'<div class="sub">No TikTok account connected yet.</div>';
+  $('accounts').querySelectorAll('button').forEach(b=>b.onclick=async()=>{await call('/api/tiktok/disconnect',{name:b.dataset.n});loadAccounts()});
+  $('acctSel').innerHTML=accounts.map(a=>`<option value="${esc(a.name)}">${esc(a.display_name||a.name)}</option>`).join('');
+  updSend();
+}
+async function loadVideos(){
+  const j=await call('/api/videos');
+  $('videos').innerHTML=j.videos.length?j.videos.map(v=>`<div class="vid" data-f="${esc(v.file)}">
+    <video src="${API}/videos/${encodeURIComponent(v.file)}" muted preload="metadata"></video>
+    <div class="f">${esc(v.file)}</div><div class="s">${v.size_mb} MB</div></div>`).join(''):'<div class="sub">No videos in the videos folder yet.</div>';
+  $('videos').querySelectorAll('.vid').forEach(d=>{
+    d.onclick=()=>{$('videos').querySelectorAll('.vid').forEach(x=>x.classList.remove('sel'));d.classList.add('sel');selected=d.dataset.f;updSend()};
+    const v=d.querySelector('video');d.onmouseenter=()=>v.play();d.onmouseleave=()=>v.pause();
+  });
+}
+function updSend(){ $('send').disabled=!(selected&&accounts.length); }
+$('connect').onclick=async()=>{
+  try{
+    const name=($('label').value||'account').trim();
+    const j=await call('/api/tiktok/auth_url',{name});
+    localStorage.setItem('mm0_state',j.state);
+    location.href=j.url;
+  }catch(e){log('Could not start TikTok login: '+e.message)}
+};
+$('reload').onclick=loadVideos;
+$('send').onclick=async()=>{
+  const name=$('acctSel').value; $('send').disabled=true;
+  try{
+    log('Uploading '+selected+' …');
+    const j=await call('/api/tiktok/upload',{name,video:selected});
+    for(let i=0;i<40;i++){
+      await new Promise(r=>setTimeout(r,3000));
+      const s=await call('/api/tiktok/status',{name,publish_id:j.publish_id});
+      log('Upload status: '+s.status);
+      if(s.status==='SEND_TO_USER_INBOX'||s.status==='PUBLISH_COMPLETE'){
+        log('✅ Sent to the TikTok inbox of '+$('acctSel').selectedOptions[0].text+'.\nOpen the TikTok app → Inbox to edit and post it.');break}
+      if(s.status==='FAILED'){log('❌ Failed: '+s.fail_reason);break}
+    }
+  }catch(e){log('❌ '+e.message)}
+  updSend();
+};
+(async()=>{ if(await health()){ await loadAccounts(); await loadVideos(); } else {
+  log('Start the local agent first: run "python mm0_server.py" on your computer, then reload this page.') } })();
+</script>
+</body></html>
