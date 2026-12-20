@@ -1,0 +1,20 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Connected - MM0 Video Agent</title><link rel="stylesheet" href="style.css"></head><body>
+<h1>MM0 Video Agent</h1>
+<div id="msg"></div>
+<script>
+var p = new URLSearchParams(location.search);
+var el = document.getElementById('msg');
+if (p.get('code')) {
+  el.innerHTML = '<p>Your TikTok account is connected. Copy this code back into the app:</p>' +
+    '<textarea id="c" rows="4" style="width:100%" readonly></textarea>' +
+    '<p><button onclick="navigator.clipboard.writeText(document.getElementById(\'c\').value)">Copy code</button></p>';
+  document.getElementById('c').value = p.get('code');
+} else if (p.get('error')) {
+  el.textContent = 'Login was not completed: ' + (p.get('error_description') || p.get('error'));
+} else {
+  el.textContent = 'This page receives the TikTok login result for MM0 Video Agent.';
+}
+</script>
+<footer><a href="index.html">Home</a> · <a href="privacy.html">Privacy Policy</a> · <a href="terms.html">Terms of Service</a></footer>
+</body></html>
