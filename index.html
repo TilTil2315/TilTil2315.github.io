@@ -1,15 +1,93 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>MM0 Video Agent</title><link rel="stylesheet" href="style.css"></head><body>
-<nav><a href="index.html">Home</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav>
-<h1>MM0 Video Agent</h1>
-<p>MM0 Video Agent is a content production tool that helps creators plan, produce and publish short videos and music videos to their own YouTube and TikTok accounts.</p>
-<h2>What it does</h2>
-<ul>
-<li>Researches public trending topics to suggest video ideas.</li>
-<li>Helps write scripts and assemble videos with licensed or self-made music, voice and visuals.</li>
-<li>Uploads finished videos to the creator's own YouTube channel or TikTok account, only after the creator signs in and grants permission through the official Google and TikTok login screens.</li>
-</ul>
-<h2>Your data</h2>
-<p>We only use the permissions you grant to upload videos on your behalf. See our <a href="privacy.html">Privacy Policy</a> and <a href="terms.html">Terms of Service</a>.</p>
-<footer>Contact: <a href="mailto:cobonla153@gmail.com">cobonla153@gmail.com</a> · Last updated: December 20, 2026</footer>
+<title>MM0 Video Agent - Plan, produce and publish short videos</title>
+<meta name="description" content="MM0 Video Agent helps creators research trends, write scripts, produce short videos and send them to their own YouTube and TikTok accounts.">
+<link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" href="favicon-32.png"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+:root{--ink:#16181d;--mut:#5b6270;--line:#e6e8ec;--acc:#ff5e62;--dark:#181c28}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);line-height:1.6}
+a{color:inherit}.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;background:#fff;border-bottom:1px solid var(--line);z-index:5}
+header .wrap{display:flex;align-items:center;gap:12px;height:64px}
+header img{width:36px;height:36px;border-radius:8px}header b{font-size:18px}
+header nav{margin-left:auto;display:flex;gap:20px;font-size:15px}header nav a{text-decoration:none;color:var(--mut)}header nav a:hover{color:var(--ink)}
+.btn{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;padding:12px 20px;border-radius:10px;font-weight:600}
+.btn.alt{background:#fff;color:var(--ink);border:1px solid var(--line)}
+.hero{background:var(--dark);color:#fff;padding:72px 0}
+.hero .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:44px;line-height:1.15;margin:0 0 16px}.hero p{color:#c9cdd6;font-size:18px;margin:0 0 28px}
+.hero img{width:100%;max-width:340px;justify-self:center;border-radius:28px}
+section{padding:64px 0}section h2{font-size:30px;margin:0 0 8px}section .lead{color:var(--mut);margin:0 0 32px;max-width:720px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px}
+.card{border:1px solid var(--line);border-radius:14px;padding:22px;background:#fff}.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;color:var(--mut);font-size:15px}
+.num{width:34px;height:34px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:10px}
+.soft{background:#f6f7f9}
+details{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-bottom:10px;background:#fff}summary{font-weight:600;cursor:pointer}
+footer{background:var(--dark);color:#c9cdd6;padding:36px 0;font-size:14px}footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center}
+footer img{width:28px;height:28px;border-radius:6px}footer nav{margin-left:auto;display:flex;gap:18px}footer a{text-decoration:none}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.hero h1{font-size:32px}header nav{display:none}}
+</style></head><body>
+<header><div class="wrap"><img src="logo.png" alt="MM0 Video Agent logo"><b>MM0 Video Agent</b>
+<nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a href="app.html">Dashboard</a></nav></div></header>
+
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Plan, produce and publish short videos from one place</h1>
+    <p>MM0 Video Agent helps creators find what is trending, write scripts, assemble videos with their own or licensed music, and send finished videos to their own YouTube channel and TikTok account.</p>
+    <a class="btn" href="app.html">Open dashboard</a>&nbsp; <a class="btn alt" href="#how">See how it works</a>
+  </div>
+  <img src="logo.png" alt="MM0 Video Agent">
+</div></div>
+
+<section id="features"><div class="wrap">
+  <h2>Features</h2>
+  <p class="lead">Everything a small creator team needs to turn an idea into a finished short video, while the creator stays in control of what gets posted.</p>
+  <div class="grid">
+    <div class="card"><h3>Trend research</h3><p>Collects public trending topics and keywords so you can pick timely ideas for your channel.</p></div>
+    <div class="card"><h3>Script writing</h3><p>Drafts short scripts, titles and descriptions in your channel's tone. You review and edit before production.</p></div>
+    <div class="card"><h3>Video production</h3><p>Assembles visuals, voice-over and self-made or licensed music into vertical and horizontal videos.</p></div>
+    <div class="card"><h3>YouTube publishing</h3><p>Uploads finished videos to the YouTube channel you connected, with AI-content disclosure set on every upload.</p></div>
+    <div class="card"><h3>TikTok drafts</h3><p>Sends finished videos to your TikTok inbox as drafts. You edit the caption and choose who can view it in the TikTok app.</p></div>
+    <div class="card"><h3>Multiple channels</h3><p>Connect several of your own accounts and keep each channel's videos organised in one dashboard.</p></div>
+  </div>
+</div></section>
+
+<section id="how" class="soft"><div class="wrap">
+  <h2>How it works</h2>
+  <p class="lead">Four steps from idea to post.</p>
+  <div class="grid">
+    <div class="card"><div class="num">1</div><h3>Connect accounts</h3><p>Sign in with Google and TikTok on their official pages and choose which permissions to allow.</p></div>
+    <div class="card"><div class="num">2</div><h3>Pick an idea</h3><p>Choose a topic from the trend list or enter your own, then review the generated script.</p></div>
+    <div class="card"><div class="num">3</div><h3>Produce the video</h3><p>The agent builds the video. Preview it in the dashboard and regenerate parts you don't like.</p></div>
+    <div class="card"><div class="num">4</div><h3>Publish</h3><p>Upload to YouTube, or send to your TikTok inbox and post it yourself from the TikTok app.</p></div>
+  </div>
+</div></section>
+
+<section id="principles"><div class="wrap">
+  <h2>Built to respect platforms and audiences</h2>
+  <p class="lead">We follow the YouTube and TikTok terms and community guidelines.</p>
+  <div class="grid">
+    <div class="card"><h3>Original content</h3><p>MM0 Video Agent does not copy videos from other platforms. Every video is produced from your own scripts and assets.</p></div>
+    <div class="card"><h3>AI disclosure</h3><p>Videos that use AI-generated or altered media are labelled as such when they are published.</p></div>
+    <div class="card"><h3>You decide what is posted</h3><p>On TikTok, videos arrive as drafts. Nothing is posted publicly until you post it yourself.</p></div>
+    <div class="card"><h3>Your data stays yours</h3><p>We only use the permissions you grant to upload your videos. Read our <a href="privacy.html">Privacy Policy</a>.</p></div>
+  </div>
+</div></section>
+
+<section id="faq" class="soft"><div class="wrap">
+  <h2>Frequently asked questions</h2>
+  <details><summary>Which accounts can I connect?</summary><p>Your own YouTube channels (through Google sign-in) and your own TikTok accounts (through Login with TikTok).</p></details>
+  <details><summary>Does MM0 Video Agent post to TikTok without my approval?</summary><p>No. Videos are uploaded to your TikTok inbox as drafts. You open the TikTok app, edit the caption and privacy settings, and post them yourself.</p></details>
+  <details><summary>What permissions do you request on TikTok?</summary><p><code>user.info.basic</code> to show which account is connected, and <code>video.upload</code> to send drafts to your inbox.</p></details>
+  <details><summary>How do I disconnect an account?</summary><p>Click "Disconnect" in the dashboard, or remove MM0 Video Agent from your Google or TikTok account settings at any time.</p></details>
+  <details><summary>Where is my data stored?</summary><p>Access tokens are stored on the operator's own machine and are used only to upload videos you asked us to upload. See the <a href="privacy.html">Privacy Policy</a>.</p></details>
+</div></section>
+
+<section id="contact"><div class="wrap">
+  <h2>Contact</h2>
+  <p class="lead">Questions, feedback or data deletion requests: email <a href="mailto:cobonla153@gmail.com">cobonla153@gmail.com</a>. We reply within 3 business days.</p>
+  <a class="btn" href="app.html">Open dashboard</a>
+</div></section>
+
+<footer><div class="wrap"><img src="logo.png" alt=""><span>© 2026 MM0 Video Agent</span>
+<nav><a href="index.html">Home</a><a href="app.html">Dashboard</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav></div></footer>
 </body></html>
